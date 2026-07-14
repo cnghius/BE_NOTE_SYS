@@ -1,19 +1,28 @@
-import express from 'express';
-import authRoute from './routes/auth.route.js'
-import { databaseConfig, swaggerDocs, env } from './configs/index.js';
-import customerRoute from './routes/customer.route.js'
-import permissionRoute from './routes/permission.route.js'
-import accountRoute from "./routes/account.route.js"
-import cors from 'cors' 
+import express from "express";
+import authRoute from "./routes/auth.route.js";
+import { databaseConfig, swaggerDocs, env } from "./configs/index.js";
+import customerRoute from "./routes/customer.route.js";
+import permissionRoute from "./routes/permission.route.js";
+import accountRoute from "./routes/account.route.js";
+import NoteRoute from "./routes/note.route.js";
+import CategoryRoute from "./routes/category.route.js";
+import CategoryParentRoute from "./routes/parentCategory.route.js";
+import TrashRoute from "./routes/trash.route.js";
+import cors from "cors";
 const app = express();
-app.use(cors())
-app.use(express.json())
-databaseConfig()
-swaggerDocs(app)
+app.use(cors());
+app.use(express.json());
+databaseConfig();
+swaggerDocs(app);
 app.use("/api/auth", authRoute);
-app.use("/api/customers", customerRoute)
-app.use("/api/roles", permissionRoute)
-app.use("/api/account", accountRoute)
+app.use("/api/customers", customerRoute);
+app.use("/api/roles", permissionRoute);
+app.use("/api/account", accountRoute);
+app.use("/api/notes", NoteRoute);
+app.use("/api/categories", CategoryRoute);
+app.use("/api/parent-categories", CategoryParentRoute);
+app.use("/api/trash", TrashRoute);
+app.use("/trash", TrashRoute);
 app.listen(env.PORT, () => {
   console.log(`Ứng dụng đang chạy tại http://localhost:${env.PORT}`);
 });
