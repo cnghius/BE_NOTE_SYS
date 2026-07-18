@@ -30,12 +30,10 @@ export const authenticate = async (req, res, next) => {
   } catch (error) {
     console.log("error", error);
 
-    return res
-      .status(401)
-      .json({
-        success: false,
-        message: "Phiên đăng nhập hết hạn hoặc không hợp lệ!",
-      });
+    return res.status(401).json({
+      success: false,
+      message: "Phiên đăng nhập hết hạn hoặc không hợp lệ!",
+    });
   }
 };
 
@@ -60,12 +58,10 @@ export const authorizeDynamic = async (req, res, next) => {
     }
 
     if (!authInDb) {
-      return res
-        .status(403)
-        .json({
-          success: false,
-          message: "Tài khoản không tồn tại trên hệ thống!",
-        });
+      return res.status(403).json({
+        success: false,
+        message: "Tài khoản không tồn tại trên hệ thống!",
+      });
     }
 
     // 👑 Đặc quyền Admin: Cho qua luôn không cần quét ma trận quyền
@@ -90,35 +86,37 @@ export const authorizeDynamic = async (req, res, next) => {
     if (!roleConfig) {
       const roleInfo =
         typeof authInDb.role === "string" ? authInDb.role : "unknown";
-      return res
-        .status(403)
-        .json({
-          success: false,
-          message: `Vai trò [${roleInfo}] chưa được cấu hình quyền!`,
-        });
+      return res.status(403).json({
+        success: false,
+        message: `Vai trò [${roleInfo}] chưa được cấu hình quyền!`,
+      });
     }
 
     // 🔥 TỰ ĐỘNG TÍNH MÃ QUYỀN TỪ URL VÀ METHOD
     const method = req.method.toLowerCase(); // get, post, put, delete
     let moduleName = req.baseUrl.replace("/api/", ""); // Loại bỏ /api/ ở đầu URL
 
-  
     if (moduleName === "dashboard") moduleName = "dashboard";
     if (moduleName === "customer") moduleName = "customer";
-    if (moduleName === "therapist") moduleName = "therapist";
-    if (moduleName === "appointment") moduleName = "appointment";
-    if (moduleName === "staff") moduleName = "staff";
-    if (moduleName === "service") moduleName = "service";
-    if (moduleName === "product") moduleName = "product";
-    if (moduleName === "invoice") moduleName = "invoice";
-    if (moduleName === "inventory") moduleName = "inventory";
-    if (moduleName === "report") moduleName = "report";
-    if (moduleName === "revenue") moduleName = "revenue";
-    if (moduleName === "customer-report") moduleName = "customer-report";
-    if (moduleName === "service-report") moduleName = "service-report";
-    if (moduleName === "system") moduleName = "system";
-    if (moduleName === "permission") moduleName = "permission";
     if (moduleName === "account") moduleName = "account";
+    if (moduleName === "category") moduleName = "category";
+    if (moduleName === "note") moduleName = "note";
+    if (moduleName === "trash") moduleName = "trash";
+    if (moduleName === "permission") moduleName = "permission";
+    // if (moduleName === "therapist") moduleName = "therapist";
+    // if (moduleName === "appointment") moduleName = "appointment";
+    // if (moduleName === "staff") moduleName = "staff";
+    // if (moduleName === "service") moduleName = "service";
+    // if (moduleName === "product") moduleName = "product";
+    // if (moduleName === "invoice") moduleName = "invoice";
+    // if (moduleName === "inventory") moduleName = "inventory";
+    // if (moduleName === "report") moduleName = "report";
+    // if (moduleName === "revenue") moduleName = "revenue";
+    // if (moduleName === "customer-report") moduleName = "customer-report";
+    // if (moduleName === "service-report") moduleName = "service-report";
+    // if (moduleName === "system") moduleName = "system";
+    // if (moduleName === "permission") moduleName = "permission";
+    // if (moduleName === "account") moduleName = "account";
 
     let action = "read";
     if (method === "post") action = "create";

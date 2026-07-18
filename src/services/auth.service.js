@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 import Auth from "../models/auth.js";
- import Customer from "../models/customer.modal.js";
+import Customer from "../models/customer.modal.js";
 
 export const registerService = async (data) => {
   const { username, email, password, phone } = data;
@@ -56,7 +56,7 @@ export const registerService = async (data) => {
     process.env.JWT_SECRET || "JWT_SECRET_BACKUP_KEY",
     {
       expiresIn: "1d",
-    }
+    },
   );
 
   return {
@@ -104,8 +104,8 @@ export const loginService = async (email, password) => {
       typeof user.role === "string"
         ? user.role
         : Array.isArray(user.role)
-        ? user.role[0]
-        : "customer";
+          ? user.role[0]
+          : "customer";
 
     finalRoleSlugIdData = userRole;
   } else {
@@ -122,7 +122,7 @@ export const loginService = async (email, password) => {
     process.env.JWT_SECRET || "JWT_SECRET_BACKUP_KEY",
     {
       expiresIn: "1d",
-    }
+    },
   );
   return {
     token,

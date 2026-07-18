@@ -5,6 +5,7 @@ import {
   moveToTrashCategory,
   getTrash,
   deleteForever,
+  RestoreTrashById,
 } from "../controllers/trash.controller.js";
 
 const router = express.Router();
@@ -20,5 +21,5 @@ router.patch("/category/:id", moveToTrashCategory);
 
 // Xóa vĩnh viễn
 router.delete("/:id", deleteForever);
-
+router.patch("/restore/:id", RestoreTrashById);
 export default router;

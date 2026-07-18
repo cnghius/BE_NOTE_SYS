@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Category from "../models/categories.modal.js";
 import ParentCate from "../models/parentCategory.modal.js";
 import Trash from "../models/trash.modal.js";
@@ -13,12 +14,16 @@ export const CategoryServiceGetAll = async () => {
 export const CategoryServiceCreate = async (data) => {
   const { name, icon, color, parentId, status, description } = data;
   let currentParentCate = null;
-  if (parentId && typeof parentId == "string") {
-    const ParentCurrent = await ParentCate.findOne({ nameParent: parentId });
-    if (!ParentCurrent) {
-      throw new Error(`Không tìm thấy danh mục tổng có tên là "${parentId}"`);
+  if (parentId && typeof parentId === "string") {
+    if (mongoose.Types.ObjectId.isValid(parentId)) {
+      currentParentCate = parentId;
+    } else {
+      const ParentCurrent = await ParentCate.findOne({ nameParent: parentId });
+      if (!ParentCurrent) {
+        throw new Error(`Không tìm thấy danh mục tổng có tên là "${parentId}"`);
+      }
+      currentParentCate = ParentCurrent ? ParentCurrent.id : ParentCurrent._id;
     }
-    currentParentCate = ParentCurrent ? ParentCurrent.id : ParentCurrent._id;
   }
   const newCategory = await Category.create({
     name,
@@ -58,7 +63,7 @@ export const CategoryServiceSoftDelete = async (id) => {
         deletedAt: new Date(),
       },
     },
-    { new: true },
+    { returnDocument: "after" },
   );
 
   // Bước 3: Tạo backup trong Trash collection

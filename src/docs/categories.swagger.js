@@ -151,7 +151,7 @@
 
 /**
  * @swagger
- * /api/categories/delete/{id}:
+ * /api/categories/{id}:
  *   patch:
  *     summary: Xóa mềm danh mục (Chuyển vào thùng rác)
  *     tags: [Categories]
@@ -171,7 +171,7 @@
 
 /**
  * @swagger
- * /api/categories/restore/{id}:
+ * /api/categories/{id}:
  *   patch:
  *     summary: Khôi phục danh mục (Discard từ thùng rác về trạng thái cũ)
  *     tags: [Categories]

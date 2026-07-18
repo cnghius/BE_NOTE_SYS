@@ -109,3 +109,75 @@
  *       404:
  *         description: Không tìm thấy dữ liệu trong thùng rác
  */
+/**
+ * @swagger
+ * /api/trash/restore/{id}:
+ *   patch:
+ *     summary: Khôi phục danh mục hoặc ghi chú từ thùng rác
+ *     description: Chuyển đổi trạng thái `isDeleted` của bản ghi gốc về `false` và xóa bản ghi đó khỏi bộ sưu tập Thùng rác (Trash).
+ *     tags:
+ *       - Trash Management
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: ID của bản ghi nằm trong bảng Thùng rác (Trash ID)
+ *         example: 6a56091b1290655d41b10ce5
+ *     responses:
+ *       200:
+ *         description: Khôi phục dữ liệu thành công
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 message:
+ *                   type: string
+ *                   example: Khôi phục thành công
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     _id:
+ *                       type: string
+ *                       description: ID của bản ghi trash vừa bị xóa bỏ
+ *                       example: 6a56091b1290655d41b10ce5
+ *                     itemType:
+ *                       type: string
+ *                       enum: [Note, Category]
+ *                       example: Category
+ *                     originalId:
+ *                       type: string
+ *                       description: ID của bản ghi gốc được khôi phục
+ *                       example: 6a5609161290655d41b10ce4
+ *       400:
+ *         description: Yêu cầu không hợp lệ hoặc không tìm thấy dữ liệu trong thùng rác
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 message:
+ *                   type: string
+ *                   example: Không tìm thấy dữ liệu cần khôi phục trong thùng rác
+ *       500:
+ *         description: Lỗi hệ thống phía Backend
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: false
+ *                 message:
+ *                   type: string
+ *                   example: Lỗi kết nối cơ sở dữ liệu
+ */

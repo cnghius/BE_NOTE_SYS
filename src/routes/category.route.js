@@ -7,8 +7,8 @@ import {
 } from "../controllers/categories.controller.js";
 import express from "express";
 const router = express.Router();
-router.patch("/restore/:id", restoreCategory);
-router.patch("/delete/:id", softDeleteCategory);
+// router.patch("/:id", restoreCategory);
+router.patch("/:id", softDeleteCategory);
 router.put("/:id", updateCategory);
 router.post("/", createCategory);
 router.get("/", getAllCategories);
